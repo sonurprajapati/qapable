@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061426">
+  <meta name="description" content="QAPable delivers software testing, QA automation and quality engineering services that help businesses release reliable, secure and high-performing software.">
+  <title>QAPable | Software Testing & Quality Engineering</title>
+  <style>
+    :root {
+      --bg: #061426;
+      --bg2: #091d34;
+      --panel: #0d223b;
+      --panel2: #102a46;
+      --text: #f4f8fc;
+      --muted: #a9bbcd;
+      --cyan: #12d9e8;
+      --blue: #0878db;
+      --line: rgba(150, 190, 220, .16);
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text);
+      background:
+        radial-gradient(ellipse at 85% 12%, rgba(0, 196, 225, .12), transparent 32%),
+        radial-gradient(ellipse at 4% 48%, rgba(0, 105, 210, .12), transparent 34%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(5, 17, 32, .91); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 800; letter-spacing: -.6px; }
+    .brand-mark { width: 42px; height: 42px; flex: 0 0 42px; }
+    .navlinks { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .navlinks a:hover, .footer a:hover { color: var(--cyan); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid transparent; border-radius: 11px; padding: 12px 19px;
+      background: linear-gradient(110deg, #10cfe2, #32d8e9); color: #031725;
+      font-size: 14px; font-weight: 800; transition: .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(18, 217, 232, .18); }
+    .btn.secondary { background: transparent; color: var(--text); border-color: rgba(160, 195, 220, .3); }
+    .menu-btn { display: none; background: none; color: white; border: 1px solid var(--line); border-radius: 9px; padding: 8px 11px; font-size: 20px; }
+    .hero { padding: 94px 0 84px; position: relative; overflow: hidden; }
+    .hero:after {
+      content: ""; position: absolute; width: 420px; height: 420px; border: 1px solid rgba(18,217,232,.13);
+      border-radius: 50%; right: -180px; top: 30px; box-shadow: 0 0 0 45px rgba(18,217,232,.025), 0 0 0 95px rgba(18,217,232,.018);
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.18fr .82fr; gap: 54px; align-items: center; position: relative; z-index: 1; }
+    .eyebrow { color: var(--cyan); font-size: 12px; font-weight: 800; letter-spacing: 2.1px; text-transform: uppercase; }
+    h1 { font-size: clamp(42px, 6vw, 70px); line-height: 1.06; letter-spacing: -3.5px; margin: 20px 0; max-width: 720px; }
+    h1 span { color: var(--cyan); }
+    .hero p { max-width: 650px; color: var(--muted); font-size: 17px; line-height: 1.8; margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .hero-art {
+      min-height: 350px; display: grid; place-items: center; position: relative;
+      border: 1px solid rgba(120, 180, 220, .18); border-radius: 28px;
+      background: linear-gradient(145deg, rgba(19, 53, 83, .78), rgba(7, 23, 42, .78));
+      box-shadow: 0 25px 80px rgba(0,0,0,.22); overflow: hidden;
+    }
+    .hero-art:before, .hero-art:after { content: ""; position: absolute; width: 240px; height: 240px; border: 1px solid rgba(18,217,232,.17); transform: rotate(45deg); border-radius: 28px; }
+    .hero-art:after { width: 300px; height: 300px; opacity: .5; }
+    .hero-logo { width: 174px; height: 174px; position: relative; z-index: 1; filter: drop-shadow(0 0 28px rgba(18,217,232,.16)); }
+    section { padding: 82px 0; }
+    .section-head { max-width: 700px; margin-bottom: 34px; }
+    .section-head h2 { font-size: clamp(30px, 4vw, 43px); letter-spacing: -1.5px; line-height: 1.15; margin: 12px 0; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .service, .info-card {
+      background: linear-gradient(145deg, rgba(16,42,70,.92), rgba(9,29,51,.9));
+      border: 1px solid var(--line); border-radius: 17px; padding: 25px;
+    }
+    .service-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: var(--cyan); background: rgba(18,217,232,.1); font-size: 20px; margin-bottom: 17px; }
+    .service h3, .info-card h3 { margin: 0 0 9px; font-size: 18px; }
+    .service p, .info-card p { color: var(--muted); font-size: 14px; margin: 0; line-height: 1.75; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .about-copy p { color: var(--muted); margin-top: 0; }
+    .checks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+    .checks li { color: #dce8f3; display: flex; gap: 11px; align-items: flex-start; }
+    .checks li:before { content: "✓"; color: var(--cyan); font-weight: 900; }
+    .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .step { border-top: 2px solid rgba(18,217,232,.65); padding: 20px 17px; background: rgba(13,34,59,.65); border-radius: 0 0 14px 14px; }
+    .step b { color: var(--cyan); font-size: 12px; letter-spacing: 1.5px; }
+    .step h3 { margin: 8px 0; font-size: 17px; }
+    .step p { color: var(--muted); font-size: 13px; margin: 0; }
+    .contact-wrap { border: 1px solid rgba(18,217,232,.22); border-radius: 24px; padding: 42px; background: radial-gradient(ellipse at 100% 0, rgba(18,217,232,.12), transparent 42%), var(--panel); display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .contact-wrap h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -1px; margin: 0 0 10px; }
+    .contact-wrap p { color: var(--muted); margin: 0; }
+    .touchpoints { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+    .touchpoints .info-card a { color: var(--cyan); font-size: 13px; font-weight: 700; display: inline-block; margin-top: 13px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 13px; }
+    .footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    @media (max-width: 850px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-art { min-height: 280px; }
+      .services { grid-template-columns: repeat(2, 1fr); }
+      .process { grid-template-columns: repeat(2, 1fr); }
+      .contact-wrap { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .nav { min-height: 68px; }
+      .menu-btn { display: block; }
+      .navlinks { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; background: #07182b; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 17px; }
+      .navlinks.open { display: flex; }
+      .navlinks .btn { width: 100%; }
+      .hero { padding: 66px 0 55px; }
+      h1 { letter-spacing: -2px; }
+      .hero p { font-size: 15px; }
+      section { padding: 62px 0; }
+      .services, .touchpoints, .process { grid-template-columns: 1fr; }
+      .contact-wrap { padding: 27px; }
+      .hero-art { min-height: 240px; }
+      .hero-logo { width: 140px; height: 140px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="QAPable home">
+      <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="QAPable logo">
+        <path d="M50 5 91 28v42L50 95 9 70V28Z" fill="#061426" stroke="#0752a0" stroke-width="8" stroke-linejoin="round"/>
+        <path d="m31 48 13 13 27-29" fill="none" stroke="#12d9e8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m24 68 26 16 26-16" fill="none" stroke="#0878db" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>QAPable</span>
+    </a>
+    <button class="menu-btn" aria-label="Toggle navigation" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+    <nav class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#process">Our approach</a>
+      <a href="#careers">Careers</a>
+      <a class="btn" href="mailto:sales@qapable.in?subject=QAPable%20-%20Discuss%20a%20Project&body=Hello%20QAPable%2C%0A%0AI%20would%20like%20to%20discuss%20a%20software%20testing%20requirement.%0A%0ACompany%3A%0AProject%20or%20product%3A%0ARequirements%3A%0AContact%20number%3A">Discuss a project</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Software Testing · QA Automation · Quality Engineering</div>
+        <h1>Build better software.<br><span>Release with confidence.</span></h1>
+        <p>QAPable helps businesses build reliable, secure and high-performing digital products through thoughtful testing and quality engineering at every stage of development.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:sales@qapable.in?subject=QAPable%20-%20Project%20Enquiry&body=Hello%20QAPable%2C%0A%0AI%20am%20interested%20in%20your%20QA%20and%20software%20testing%20services.%0A%0ACompany%3A%0AProject%3A%0ARequirements%3A%0ATimeline%3A%0AContact%3A">Start a conversation ↗</a>
+          <a class="btn secondary" href="#services">Explore services</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="QAPable quality assurance brand symbol">
+        <svg class="hero-logo" viewBox="0 0 100 100" role="img" aria-label="QAPable shield check logo">
+          <path d="M50 5 91 28v42L50 95 9 70V28Z" fill="#061426" stroke="#0752a0" stroke-width="8" stroke-linejoin="round"/>
+          <path d="m31 48 13 13 27-29" fill="none" stroke="#12d9e8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m24 68 26 16 26-16" fill="none" stroke="#0878db" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">What we do</div>
+        <h2>Quality built into every release.</h2>
+        <p>Flexible testing services designed to help teams find issues earlier, reduce release risk and improve product confidence.</p>
+      </div>
+      <div class="services">
+        <article class="service"><div class="service-icon">✓</div><h3>Manual & Functional Testing</h3><p>Requirement-based testing, exploratory testing, regression testing and clear defect reporting across your product.</p></article>
+        <article class="service"><div class="service-icon">⌘</div><h3>Test Automation</h3><p>Maintainable web and mobile automation that improves regression coverage and supports faster releases.</p></article>
+        <article class="service"><div class="service-icon">⌁</div><h3>API Testing</h3><p>Validate API functionality, integrations, data handling, negative scenarios and service reliability.</p></article>
+        <article class="service"><div class="service-icon">↗</div><h3>Performance & Load Testing</h3><p>Understand application performance, response times, scalability and behaviour under expected load.</p></article>
+        <article class="service"><div class="service-icon">◇</div><h3>Security Testing</h3><p>Practical security checks to help identify common application risks and strengthen release readiness.</p></article>
+        <article class="service"><div class="service-icon">◎</div><h3>QA Consulting</h3><p>Test strategy, process improvement, test planning and quality guidance aligned with your delivery goals.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container about-grid">
+      <div class="section-head">
+        <div class="eyebrow">About QAPable</div>
+        <h2>We believe quality is a continuous process.</h2>
+      </div>
+      <div class="about-copy">
+        <p>QAPable is a software quality assurance and quality engineering company focused on helping businesses build reliable, secure and high-performing software.</p>
+        <p>We work across web, mobile and API testing, combining practical testing methods with automation and performance-focused approaches. Our goal is to help startups and businesses identify issues early, improve software quality, reduce release risks and deliver better user experiences.</p>
+        <ul class="checks">
+          <li>Testing aligned with real business and user journeys</li>
+          <li>Clear, actionable defect reports and test insights</li>
+          <li>Scalable automation and repeatable QA processes</li>
+          <li>Quality considered throughout the development lifecycle</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Our approach</div>
+        <h2>A clear path from requirement to release.</h2>
+        <p>We keep the process transparent, collaborative and focused on outcomes.</p>
+      </div>
+      <div class="process">
+        <div class="step"><b>01 / UNDERSTAND</b><h3>Discover</h3><p>Understand your product, users, requirements and release goals.</p></div>
+        <div class="step"><b>02 / PLAN</b><h3>Design</h3><p>Define coverage, scenarios, priorities, tools and test strategy.</p></div>
+        <div class="step"><b>03 / VALIDATE</b><h3>Test</h3><p>Execute tests, automate where valuable and report issues clearly.</p></div>
+        <div class="step"><b>04 / IMPROVE</b><h3>Deliver</h3><p>Share results, risks and recommendations to support confident releases.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="careers">
+    <div class="container">
+      <div class="contact-wrap">
+        <div>
+          <div class="eyebrow">Grow with us</div>
+          <h2>Interested in joining QAPable?</h2>
+          <p>We welcome conversations with QA engineers, automation testers and quality professionals.</p>
+        </div>
+        <a class="btn" href="mailto:careers@qapable.in?subject=Career%20Enquiry%20-%20QAPable&body=Hello%20QAPable%20Team%2C%0A%0AI%20am%20interested%20in%20career%20opportunities.%0A%0AName%3A%0ARole%20of%20interest%3A%0AYears%20of%20experience%3A%0ALink%20to%20resume%20or%20LinkedIn%3A%0AContact%3A">Join us for careers ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Get in touch</div>
+        <h2>Let’s make your next release better.</h2>
+        <p>Choose the right contact point and your email app will open with a ready-to-edit message.</p>
+      </div>
+      <div class="touchpoints">
+        <article class="info-card"><h3>Client & project enquiries</h3><p>Have a testing requirement, project brief or service enquiry? Tell us what you’re building.</p><a href="mailto:sales@qapable.in?subject=Client%20Enquiry%20-%20QAPable&body=Hello%20QAPable%2C%0A%0AI%20would%20like%20to%20enquire%20about%20your%20services.%0A%0ACompany%3A%0AProject%3A%0ARequirement%3A%0ABudget%20or%20timeline%3A%0AContact%3A">sales@qapable.in ↗</a></article>
+        <article class="info-card"><h3>General contact</h3><p>For general questions, partnerships, feedback or anything else, reach out to our team.</p><a href="mailto:contact@qapable.in?subject=General%20Enquiry%20-%20QAPable&body=Hello%20QAPable%20Team%2C%0A%0AMessage%3A%0A%0AName%3A%0AContact%3A">contact@qapable.in ↗</a></article>
+        <article class="info-card"><h3>Support</h3><p>Already working with us? Send your project-related question or support request.</p><a href="mailto:support@qapable.in?subject=Support%20Request%20-%20QAPable&body=Hello%20QAPable%20Support%2C%0A%0AProject%3A%0AIssue%20or%20request%3A%0APriority%3A%0AContact%3A">support@qapable.in ↗</a></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer">
+    <div>© <span id="year"></span> QAPable. Quality You Can Rely On.</div>
+    <div class="footer-links">
+      <a href="mailto:contact@qapable.in">Contact</a>
+      <a href="mailto:careers@qapable.in">Careers</a>
+      <a href="https://www.linkedin.com/company/qapable-in/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div>Mumbai, India</div>
+  </div>
+</footer>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.querySelectorAll(".navlinks a").forEach(link => {
+    link.addEventListener("click", () => document.querySelector(".navlinks").classList.remove("open"));
+  });
+</script>
+</body>
+</html>
