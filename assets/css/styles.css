@@ -47,7 +47,41 @@ header {
   background: rgba(5, 17, 32, .91);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
+  transition: transform 0.3s ease;
+  will-change: transform;
 }
+
+header.header-hidden {
+  transform: translateY(-100%);
+}
+
+
+.contact-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--cyan);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.contact-action:hover {
+  color: #ffffff;
+  gap: 13px;
+}
+
+.contact-action:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
 
 .nav {
   min-height: 76px;
@@ -55,6 +89,43 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+}
+
+.contact-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cyan);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-trigger:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.contact-trigger:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+#enquiryModal {
+  display: none;
+}
+
+#enquiryModal.active {
+  display: flex;
+}
+
+body.modal-open {
+  overflow: hidden;
 }
 
 .brand {

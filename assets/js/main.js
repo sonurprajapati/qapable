@@ -126,3 +126,67 @@ enquiryForm.addEventListener("submit", async event => {
     submitButton.disabled = false;
   }
 });
+
+const header = document.querySelector("header");
+
+let lastScrollY = window.scrollY;
+
+window.addEventListener(
+  "scroll",
+  () => {
+    const currentScrollY = window.scrollY;
+
+    if (currentScrollY > lastScrollY && currentScrollY > 100) {
+      // Scrolling down
+      header.classList.add("header-hidden");
+    } else {
+      // Scrolling up
+      header.classList.remove("header-hidden");
+    }
+
+    lastScrollY = currentScrollY;
+  },
+  { passive: true }
+);
+
+
+document.querySelectorAll("[data-form-type]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const type = button.dataset.formType;
+
+    // Reuse your existing form-opening function.
+    openEnquiryForm(type);
+  });
+});
+
+const enquiryModal = document.querySelector("#enquiryModal");
+// const enquiryForm = document.querySelector("#enquiryForm");
+// const enquiryType = document.querySelector("#enquiryType");
+const closeModal = document.querySelector("#closeModal");
+
+document.querySelectorAll(".contact-trigger").forEach((button) => {
+  button.addEventListener("click", () => {
+    enquiryType.value = button.dataset.enquiry;
+    enquiryModal.classList.add("active");
+    document.body.classList.add("modal-open");
+  });
+});
+
+closeModal.addEventListener("click", () => {
+  enquiryModal.classList.remove("active");
+  document.body.classList.remove("modal-open");
+});
+
+enquiryModal.addEventListener("click", (event) => {
+  if (event.target === enquiryModal) {
+    enquiryModal.classList.remove("active");
+    document.body.classList.remove("modal-open");
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    enquiryModal.classList.remove("active");
+    document.body.classList.remove("modal-open");
+  }
+});
